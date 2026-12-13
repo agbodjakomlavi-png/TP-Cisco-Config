@@ -45,50 +45,55 @@ Répartition des équipements
 
 5. Plan d’adressage IP
 Masque commun : 255.255.255.0 (/24).
-VLAN ID	Nom	Réseau	Passerelle	Plage DHCP prévue
-10	ADMIN	192.168.10.0/24	192.168.10.1	192.168.10.100 à 192.168.10.200
-20	USERS	192.168.20.0/24	192.168.20.1	192.168.20.100 à 192.168.20.200
-30	SERVERS	192.168.30.0/24	192.168.30.1	192.168.30.100 à 192.168.30.200
-40	DMZ	192.168.40.0/24	192.168.40.1	192.168.40.100 à 192.168.40.200
+| VLAN ID | Nom | Réseau | Passerelle | Plage DHCP prévue |
+|---:|---|---|---|---|
+| 10 | ADMIN | `192.168.10.0/24` | `192.168.10.1` | `192.168.10.100` à `192.168.10.200` |
+| 20 | USERS | `192.168.20.0/24` | `192.168.20.1` | `192.168.20.100` à `192.168.20.200` |
+| 30 | SERVERS | `192.168.30.0/24` | `192.168.30.1` | `192.168.30.100` à `192.168.30.200` |
+| 40 | DMZ | `192.168.40.0/24` | `192.168.40.1` | `192.168.40.100` à `192.168.40.200` |
 
 
 Adresse du serveur DHCP
-Paramètre	Valeur
-Adresse IP	192.168.30.10 (statique)
-Masque	255.255.255.0
-Passerelle par défaut	192.168.30.1
-DNS	0.0.0.0 (aucun serveur DNS défini dans ce TP)
+| Paramètre | Valeur |
+|---|---|
+| Adresse IP | `192.168.30.10` (statique) |
+| Masque | `255.255.255.0` |
+| Passerelle par défaut | `192.168.30.1` |
+| DNS | `0.0.0.0` (aucun serveur DNS défini dans ce TP) |
 
 
 Le serveur DHCP est placé dans le VLAN 30. Les adresses de passerelle et l’adresse statique du serveur sont réservées et ne doivent pas être attribuées aux clients par DHCP.
 6. Affectation des ports
 Les ports ci-dessous correspondent au plan de câblage prévu. Vérifier les ports réellement utilisés dans Packet Tracer avant l’évaluation.
 Switch central SW1
-Port SW1	Connexion	Mode attendu
-Fa0/1	R1 G0/0	Trunk
-Fa0/2	SW2 Fa0/1	Trunk
-Fa0/3	SW3 Fa0/1	Trunk
-Fa0/4	SW0 Fa0/1	Trunk
-Fa0/5	Server0	Access — VLAN 30
-Fa0/6	PC1	Access — VLAN 30
+| Port SW1 | Connexion | Mode attendu |
+|---|---|---|
+| Fa0/1 | R1 G0/0 | Trunk |
+| Fa0/2 | SW2 Fa0/1 | Trunk |
+| Fa0/3 | SW3 Fa0/1 | Trunk |
+| Fa0/4 | SW0 Fa0/1 | Trunk |
+| Fa0/5 | Server0 | Access — VLAN 30 |
+| Fa0/6 | PC1 | Access — VLAN 30 |
 
 
 Switches d’accès
-Switch	Port uplink	Port du poste	Poste	VLAN attendu
-SW0	Fa0/1 (vers SW1)	Fa0/2	PC0	10
-SW3	Fa0/1 (vers SW1)	Fa0/2	Laptop0	20
-SW2	Fa0/1 (vers SW1)	Fa0/2	Laptop1	40
+| Switch | Port uplink | Port du poste | Poste | VLAN attendu |
+|---|---|---|---|---:|
+| SW0 | Fa0/1 (vers SW1) | Fa0/2 | PC0 | 10 |
+| SW3 | Fa0/1 (vers SW1) | Fa0/2 | Laptop0 | 20 |
+| SW2 | Fa0/1 (vers SW1) | Fa0/2 | Laptop1 | 40 |
 
 
 7. Commandes de vérification
 Cette section contient uniquement des commandes de consultation et de test. Elle ne contient pas les commandes servant à configurer les équipements.
 7.1 Vérifications sur les switches Cisco 2960
 À exécuter sur chacun des quatre switches :
-Commande	Vérification
-show vlan brief	Affiche les VLANs existants et les ports associés.
-show interfaces trunk	Affiche les ports trunk et les VLANs autorisés.
-show interfaces status	Affiche l’état des ports du switch.
-show mac address-table	Affiche les adresses MAC apprises par le switch.
+| Commande | Vérification |
+|---|---|
+| `show vlan brief` | Affiche les VLANs existants et les ports associés. |
+| `show interfaces trunk` | Affiche les ports trunk et les VLANs autorisés. |
+| `show interfaces status` | Affiche l’état des ports du switch. |
+| `show mac address-table` | Affiche les adresses MAC apprises par le switch. |
 
 
 Commandes à saisir :
@@ -98,11 +103,11 @@ show interfaces status
 show mac address-table
 
 7.2 Vérifications sur le routeur Cisco 1941
-Commande	Vérification
-show ip interface brief	Vérifie l’état des interfaces physiques et des sous-interfaces.
-show ip route	Affiche la table de routage et les réseaux connectés.
-show running-config	Permet d’inspecter la configuration active, notamment les sous-interfaces et les relais DHCP.
-
+| Commande | Vérification |
+|---|---|
+| `show ip interface brief` | Vérifie l’état des interfaces physiques et des sous-interfaces. |
+| `show ip route` | Affiche la table de routage et les réseaux connectés. |
+| `show running-config` | Permet d’inspecter la configuration active, notamment les sous-interfaces et les relais DHCP. |
 
 Commandes à saisir :
 show ip interface brief
